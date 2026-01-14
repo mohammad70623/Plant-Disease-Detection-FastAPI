@@ -21,4 +21,10 @@ class_names = [
     'Tomato___Tomato_mosaic_virus', 'Tomato___healthy'
 ]
 
-
+def prepare_image(img_bytes):
+    """Convert uploaded bytes to model input"""
+    img = Image.open(io.BytesIO(img_bytes)).convert('RGB')
+    img = img.resize((128, 128))
+    img_array = keras_image.img_to_array(img)
+    img_array = np.expand_dims(img_array, axis=0)  
+    return img_array
