@@ -28,3 +28,13 @@ def prepare_image(img_bytes):
     img_array = keras_image.img_to_array(img)
     img_array = np.expand_dims(img_array, axis=0)  
     return img_array
+
+def predict_image(img_bytes):
+    """Return predicted class and confidence"""
+    input_arr = prepare_image(img_bytes)
+    predictions = model.predict(input_arr)
+    predicted_index = int(np.argmax(predictions[0]))
+    confidence = float(np.max(predictions[0]))
+    predicted_class = class_names[predicted_index]
+    return predicted_class, confidence
+
